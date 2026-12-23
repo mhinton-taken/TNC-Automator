@@ -28,14 +28,14 @@ This script is a modular diagnostic tool designed for automated network validati
 * **Standardization:** Every team member who uses the script produces the same report format.
 
 # Prerequisites
-* **PowerShell Version:** Requires PowerShell 5.1 or newer.  
+* **PowerShell Version:** PowerShell 5.x or later. (Tested on 5.1+; Script has safeguards against PS 4.0 and older)
 * **Operating System:** Compatible with Windows 10/11 and Windows Server 2016 or newer.  
 * **Permissions:** May require Administrator privileges to create log directories or perform certain network tests.  
 
 # Installation
 * Download the TNC-Automator_versionnumber_ps1.txt file.
 * Then rename it to TNC-Automator.ps1
-* Place it in your desired tools directory (e.g., C:\Scripts\).
+* Place it in your desired tools directory (e.g., D:\tools\).  D:\tools\ is the default in the script.  It can be changed before running.
 
 # How to Use
 * Before running, open TNC-Automator.ps1 in any text editor.
@@ -44,7 +44,7 @@ This script is a modular diagnostic tool designed for automated network validati
 # 1. The name of this computer (Leave as $env:computername for automatic detection)
 $SourceServerName = $env:computername
 
-# 2. The name or IP address of the server you want to test 
+# 2. The name or IP address of the server you want to test. The default value is an example/placeholder rather than a literal target.
 $TargetServerName = "10.0.0.x"
 
 # 3. The port number you want to test (e.g., '53' for DNS, '80' for HTTP or '443' for HTTPS)
