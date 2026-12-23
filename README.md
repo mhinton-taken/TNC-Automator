@@ -39,11 +39,20 @@ This script is a modular diagnostic tool designed for automated network validati
 
 # How to Use
 * Before running, open TNC-Automator.ps1 in any text editor.
-* Update the three variables in the **Adjustable Settings** section at the top of the script:
+* Update the variables listed inside the **Adjustable Settings** section at the top of the script:
 ```
-$TargetServerName = "10.0.0.x"  # The IP or Hostname to test
-$TargetServerPort = '80'             # The destination port
-$Dir = "D:\tools\logs\"              # Where to save your reports
+# 1. The name of this computer (Leave as $env:computername for automatic detection)
+$SourceServerName = $env:computername
+
+# 2. The name or IP address of the server you want to test 
+$TargetServerName = "10.0.0.x"
+
+# 3. The port number you want to test (e.g., '53' for DNS, '80' for HTTP or '443' for HTTPS)
+$TargetServerPort = '80'
+
+# 4. Where the log files will be saved on this computer. 
+# IMPORTANT: Ensure the path ends with a backslash \
+$Dir = "D:\tools\logs\"
 ```
 * Run the script from a PowerShell terminal:
 ```powershell
