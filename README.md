@@ -1,74 +1,40 @@
-# TNC-Automator
+# TNC-Automator (v9.2)
 
-# Use Case
-In enterprise environments with complex firewall requirements, manual port validation is prone to human error. This tool provides a standardized, repeatable way to test or audit connectivity during server builds or application deployments.
+A PowerShell 5.1+ network validation and triage script that runs sequential, OSI-aligned connectivity checks and writes UTF-8 forensic reports to disk. It replaces ad-hoc manual commands with repeatable output for server builds, firewall audits, and incident handoffs.
 
-# Purpose
-The TNC-Automator is a specialized diagnostic tool designed to streamline network validation between source and target systems. By automating the native Test-NetConnection (tnc) cmdlet, it replaces manual connectivity checks with a standardized, repeatable process. All findings are aggregated into a timestamped log file, providing IT professionals with a comprehensive audit trail for enterprise troubleshooting and change management.
+## Technical Summary
 
-# Non-technical summary
-This script acts as a digital automated "health check" for network connections between your server and a target destination. Instead of just checking if a server is "on" or "off," it systematically investigates the connection in four logical steps: 
-1) it confirms if the server’s name can be found (DNS)
-2) it checks if the server is reachable at all (Ping)
-3) it tests if the specific application service is open for business (Port)
-4) Finally, if the connection fails, it automatically maps out the entire network path to pinpoint exactly where the signal is getting blocked.
-All of these findings are automatically saved into a timestamped text report, allowing you to provide clear evidence to network or security teams without having to manually run multiple complex commands.
+Following an OSI-style flow, `TNC-Automator_v9dot2.ps1` baselines local interfaces via `Get-NetIPConfiguration -Detailed`, skips forward `Resolve-DnsName` when given an IP address, checks ICMP reachability and TCP port availability via `Test-NetConnection`, and conditionally runs `-TraceRoute` when `TcpTestSucceeded` is `$false` or indeterminate. Warning and Error streams (`3>&1 2>&1`) are merged into UTF-8 logs alongside script execution timing from `[System.Diagnostics.Stopwatch]`.
 
-# Technical summary
-This script is a modular diagnostic tool designed for automated network validation and troubleshooting within enterprise environments. It follows a structured execution flow that mirrors the OSI model, beginning with local environment baselining via Get-NetIPConfiguration followed by a Layer 7 name resolution check using Resolve-DnsName. The script then validates Layer 3 reachability using ICMP and Layer 4 availability through a targeted TCP port test via Test-NetConnection. A key technical feature is the conditional diagnostic escalation: the script evaluates the TcpTestSucceeded boolean property and only initiates a -TraceRoute if the port test fails, optimizing execution time. To ensure comprehensive audit logging, it utilizes stream redirection (3>&1 2>&1) to capture the Warning and Error streams into a dynamically named, timestamped text file, providing a complete forensic record of connectivity failures and routing hops.
+## Features
 
-# Features
-* **Accuracy:** Eliminates manual data entry errors in log files.
-* **Automation:** Replaces 5+ manual commands with one execution.
-* **Baseline Capture:** Records local IP and DNS configurations at the start of every test to provide context for the results.  
-* **Conditional Escalation:** Automatically initiates a -TraceRoute only if the specific port test fails, saving time during successful checks.
-* **Layered Diagnostics:** Progressively tests DNS (Layer 7), ICMP Reachability (Layer 3), and TCP Port Availability (Layer 4).
-* **Logging:** Utilizes stream redirection to capture warnings and errors into a timestamped, UTF-8 encoded text file for audit trails.    
-* **Security:** Script is designed for use in restricted environments. It requires no external modules. It utilizes native Windows PowerShell cmdlets to maintain security compliance.
-* **Standardization:** Every team member who uses the script produces the same report format.
+- **Repeatable OSI checks:** Baseline IP config, conditional DNS lookup, ICMP, TCP port test, and conditional TraceRoute.
+- **Zero external dependencies:** Uses native Windows PowerShell 5.1+ cmdlets.
+- **Stream & timing capture:** Redirects `3>&1 2>&1` into UTF-8 reports and appends elapsed milliseconds/seconds.
+- **Pre-flight guards:** Validates PS 5.1+, port range (`1–65535`), non-blank trimmed inputs, folder creation, and NTFS/share write access.
 
-# Prerequisites
-* **PowerShell Version:** PowerShell 5.x or later. (Tested on 5.1+; Script has safeguards against PS 4.0 and older)
-* **Operating System:** Compatible with Windows 10/11 and Windows Server 2016 or newer.  
-* **Permissions:** May require Administrator privileges to create log directories or perform certain network tests.  
+## Prerequisites
 
-# Installation
-* Download the TNC-Automator_versionnumber_ps1.txt file.
-* Then rename it to TNC-Automator.ps1
-* Place it in your desired tools directory (e.g., D:\tools\).  D:\tools\ is the default in the script.  It can be changed before running.
+- **PowerShell:** Windows PowerShell 5.1 or newer (`#Requires -Version 5.1`).
+- **OS:** Windows 10/11 or Windows Server 2016+.
+- **Permissions:** Sufficient rights to read network state and write to the target log folder (Administrator may be required for certain tests/paths).
 
-# How to Use
-* Before running, open TNC-Automator.ps1 in any text editor.
-* Update the variables listed inside the **Adjustable Settings** section at the top of the script:
-```
-# 1. The name of this computer (Leave as $env:computername for automatic detection)
-$SourceServerName = $env:computername
+## Installation & Configuration
 
-# 2. The name or IP address of the server you want to test. The default value is an example/placeholder rather than a literal target.
-$TargetServerName = "10.0.0.x"
+1. Place `TNC-Automator_v9dot2.ps1` in your tools folder (for example, `D:\tools`).
+2. Edit the 4 variables under **ADJUSTABLE SETTINGS**:
+   - `$SourceServerName` — Defaults to `$env:computername`.
+   - `$TargetServerName` — FQDN, short name, or IPv4 address (replace placeholder `10.0.0.10`).
+   - `[int]$TargetServerPort` — Integer TCP port `1–65535` (e.g., `80`, `443`).
+   - `[string]$Dir` — Log output folder (e.g., `D:\tools\logs`; trailing backslash not required).
+3. Run: `.\TNC-Automator_v9dot2.ps1`
 
-# 3. The port number you want to test (e.g., '53' for DNS, '80' for HTTP or '443' for HTTPS)
-$TargetServerPort = '80'
+## Output & Failure Logs
 
-# 4. Where the log files will be saved on this computer. 
-# IMPORTANT: Ensure the path ends with a backslash \
-$Dir = "D:\tools\logs\"
-```
-* Run the script from a PowerShell terminal:
-```powershell
-.\TNC-Automator.ps1
-```
-# Output
-The script generates a report named with the format: `YYYYMMDDTHHMMSS_SourceComputer_tnctest_report.txt`.
-The report includes:
-1.  **Header:** Source/Target details and timestamps.
-2.  **Local Config:** Current IP configuration of the source machine.
-3.  **DNS Check:** Results from `Resolve-DnsName`.
-4.  **Connectivity:** Detailed ICMP and TCP port results.
-5.  **Route Analysis:** (Conditional) Full TraceRoute if the port is unreachable.
+- **Success / diagnostic report:** `<FileDateTime>_<SourceServerName>_tnctest_report.txt` (UTF-8) containing header metadata, `[0]`–`[4]` sections, and execution time.
+- **Guard failure log:** When a guard trips after `$Dir` is available, `Write-GuardFailureLog` writes `<FileDateTime>_<SourceServerName>_tnctest_FAILED.txt` (UTF-8) before re-throwing. If `$Dir` cannot be created or written to, the script still throws without masking the error.
+- **Sanitization:** Redact internal RFC 1918 IPs, DNS servers, MAC addresses, and device names before publishing sample logs.
 
-## Safety Features
-The script includes a built-in compatibility check that will `Throw` a terminating error if executed on PowerShell versions 4.0 or older to prevent inaccurate results or command failures.
+## Author
 
----
-**Author:** Matthew Hinton
+Matthew Hinton
