@@ -22,7 +22,7 @@ Following an OSI-style flow, `TNC-Automator_v9dot2.ps1` baselines local interfac
 ## Installation & Configuration
 
 1. Place `TNC-Automator_v9dot2.ps1` in your tools folder (for example, `D:\tools`).
-2. Edit the 4 variables under **ADJUSTABLE SETTINGS**:
+2. Edit the 4 variables in the script under **ADJUSTABLE SETTINGS** section:
    - `$SourceServerName` — Defaults to `$env:computername`.
    - `$TargetServerName` — FQDN, short name, or IPv4 address (replace placeholder `10.0.0.10`).
    - `[int]$TargetServerPort` — Integer TCP port `1–65535` (e.g., `80`, `443`).
