@@ -33,7 +33,6 @@ Following an OSI-style flow, `TNC-Automator_v9dot2.ps1` baselines local interfac
 
 - **Success / diagnostic report:** `<FileDateTime>_<SourceServerName>_tnctest_report.txt` (UTF-8) containing header metadata, `[0]`–`[4]` sections, and execution time.
 - **Guard failure log:** When a guard trips after `$Dir` is available, `Write-GuardFailureLog` writes `<FileDateTime>_<SourceServerName>_tnctest_FAILED.txt` (UTF-8) before re-throwing. If `$Dir` cannot be created or written to, the script still throws without masking the error.
-- **Sanitization:** Redact internal RFC 1918 IPs, DNS servers, MAC addresses, and device names before publishing sample logs.
 
 ## Author
 
