@@ -1,0 +1,104 @@
+*********************************************************
+NETWORK TEST REPORT
+Source Server: WORKSTATION-01
+Source PowerShell Version: 5.1.19041.7940
+Target Server: 192.0.2.20
+Target Port:   8080
+Report Date:   2026.12.26
+Report Time:   16:24
+*********************************************************
+
+[0] Source IP configuration:
+
+
+ComputerName                          : WORKSTATION-01
+InterfaceAlias                        : Ethernet 2
+InterfaceIndex                        : 14
+InterfaceDescription                  : Generic Gigabit Ethernet Controller
+NetCompartment.CompartmentId          : 1
+NetCompartment.CompartmentDescription : Default Compartment
+NetAdapter.LinkLayerAddress           : 00-11-22-33-44-55
+NetAdapter.Status                     : Up
+NetProfile.Name                       : Corporate-LAN
+NetProfile.NetworkCategory            : Private
+NetProfile.IPv6Connectivity           : NoTraffic
+NetProfile.IPv4Connectivity           : Internet
+IPv6LinkLocalAddress                  : fe80::1%14
+IPv4Address                           : 192.0.2.100
+IPv6DefaultGateway                    : 
+IPv4DefaultGateway                    : 192.0.2.1
+NetIPv6Interface.NlMTU                : 1500
+NetIPv4Interface.NlMTU                : 1500
+NetIPv6Interface.DHCP                 : Enabled
+NetIPv4Interface.DHCP                 : Enabled
+DNSServer                             : 192.0.2.53
+                                        192.0.2.1
+
+ComputerName                          : WORKSTATION-01
+InterfaceAlias                        : Ethernet 1
+InterfaceIndex                        : 15
+InterfaceDescription                  : Generic Secondary Network Adapter
+NetCompartment.CompartmentId          : 1
+NetCompartment.CompartmentDescription : Default Compartment
+NetAdapter.LinkLayerAddress           : 00-11-22-33-44-56
+NetAdapter.Status                     : Disconnected
+
+
+
+
+[1] Checking DNS Resolution...
+Target '192.0.2.20' is an IP address; skipping forward DNS lookup.
+
+[2] Testing General Connectivity (ICMP)...
+
+
+ComputerName           : 192.0.2.20
+RemoteAddress          : 192.0.2.20
+NameResolutionResults  : 192.0.2.20
+                         printer-01.example.internal
+InterfaceAlias         : Ethernet 2
+SourceAddress          : 192.0.2.100
+NetRoute (NextHop)     : 0.0.0.0
+PingSucceeded          : True
+PingReplyDetails (RTT) : 0 ms
+
+
+
+
+[3] Testing Connection to TCP Port: 8080...
+TCP connect to (192.0.2.20 : 8080) failed
+
+
+ComputerName            : 192.0.2.20
+RemoteAddress           : 192.0.2.20
+RemotePort              : 8080
+NameResolutionResults   : 192.0.2.20
+                          printer-01.example.internal
+MatchingIPsecRules      : 
+NetworkIsolationContext : Private Network
+IsAdmin                 : False
+InterfaceAlias          : Ethernet 2
+SourceAddress           : 192.0.2.100
+NetRoute (NextHop)      : 0.0.0.0
+PingSucceeded           : True
+PingReplyDetails (RTT)  : 0 ms
+TcpTestSucceeded        : False
+
+
+
+
+[!] TCP Port Test FAILED. Running TraceRoute to locate network blockage...
+
+
+ComputerName           : 192.0.2.20
+RemoteAddress          : 192.0.2.20
+InterfaceAlias         : Ethernet 2
+SourceAddress          : 192.0.2.100
+PingSucceeded          : True
+PingReplyDetails (RTT) : 0 ms
+TraceRoute             : 192.0.2.20
+
+
+
+Script execution time (ms) to create report: 7616.7025
+Script execution time (s) to create report: 7.6167025
