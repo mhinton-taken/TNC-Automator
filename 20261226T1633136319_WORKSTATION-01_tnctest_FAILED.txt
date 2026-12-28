@@ -1,5 +1,0 @@
-GUARD FAILURE REPORT
-Timestamp:  2026.12.26 16:33
-Source:     WORKSTATION-01
-Guard:      TargetPortRange
-Message:    Invalid port '70000'. Specify a TCP port number between 1 and 65535.
