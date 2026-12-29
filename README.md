@@ -32,7 +32,9 @@ Following an OSI-style flow, `TNC-Automator_v9dot2.ps1` baselines local interfac
 ## Output & Failure Logs
 
 - **Success / diagnostic report:** `<FileDateTime>_<SourceServerName>_tnctest_report.txt` (UTF-8) containing header metadata, `[0]`–`[4]` sections, and execution time.
-- **Guard failure log:** When a guard trips after `$Dir` is available, `Write-GuardFailureLog` writes `<FileDateTime>_<SourceServerName>_tnctest_FAILED.txt` (UTF-8) before re-throwing. If `$Dir` cannot be created or written to, the script still throws without masking the error.
+- example1_tnctest_report.txt is a successful network test output.
+- **Guard failure log:** The guards check for invalid parameters. When a guard trips, it throws an error to PowerShell console and creates a "*_tnctest_FAILED.txt" file. The latter assuming `$Dir` is available, `Write-GuardFailureLog` writes `<FileDateTime>_<SourceServerName>_tnctest_FAILED.txt` (UTF-8) before re-throwing. If `$Dir` cannot be created or written to, the script still throws without masking the error.
+- For example, if an impossible port number is entered in the `[int]$TargetServerPort` variable, then a script error gets thrown and logged. See the file "example3_20261226T1633136319_WORKSTATION-01_tnctest_FAILED.txt" for an example.
 
 ## Author
 
